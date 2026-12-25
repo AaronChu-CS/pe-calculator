@@ -3,9 +3,10 @@ def trying(x):
     while True:
         try:
             int1 = float(input(x))
+            return int1
         except ValueError:
             print("Error, please enter a number")
-        return int1
+
     
 stock = input("Enter ticker: ")
 stock_price = round(trying("Enter the stock price: "),2)
