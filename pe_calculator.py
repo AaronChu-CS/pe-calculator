@@ -6,16 +6,15 @@ def trying(x):
             return int1
         except ValueError:
             print("Error, please enter a number")
-
     
 stock = input("Enter ticker: ")
 stock_price = round(trying("Enter the stock price: "),2)
 stock_eps = round(trying("Enter the forward EPS: "),2)
 if stock_eps<=0:
     sys.exit("Zero or negative EPS yields lower chance of profitability")
-stock_pe = round(trying(stock_price/stock_eps))
+stock_pe = round(stock_price/stock_eps,2)
 peers = {}
-peer_count = trying(int(input("Enter amount of peers of ticker: ")))
+peer_count = int(trying("Enter amount of peers of ticker: "))
 for i in range(peer_count):
     peer = input(f"Peer {i+1}: ")
     peer_price = round(trying(f"Enter price of {peer}: "),2)
@@ -33,15 +32,15 @@ if stock_pe<(avg_peer_pe * 0.9):
     pe_tag = "cheap"
 elif stock_pe>(avg_peer_pe*1.1):
     pe_tag = "pricey"
-elif avg_peer_pe == 0:
+if avg_peer_pe == 0:
     pe_tag = "No Peers"
 earnings_yield = round(100/stock_pe,2)
-bond_rate = trying(round(float(input("Enter bond rate: ")),2))
+bond_rate = round(trying("Enter bond rate: "),2)
 pts = round(earnings_yield - bond_rate,2)
 pts_tag = "above"
 if pts < 0:
     pts_tag = "below"
-growth_rate = float(input("Enter growth rate: "))
+growth_rate = round(trying("Enter growth rate: "),2)
 peg_tag = "fair"
 if growth_rate > 0:
     peg = round((stock_pe/growth_rate),2)
