@@ -1,20 +1,24 @@
 import sys
+def trying(x):
+    while True:
+        try:
+            int1 = float(input(x))
+        except ValueError:
+            print("Error, please enter a number")
+        return int1
+    
 stock = input("Enter ticker: ")
-try:
-    stock_price = round(float(input("Enter the stock price: ")),2)
-except:
-    print("That wasn't a number, try again")
-
-stock_eps = float(input("Enter the forward EPS: "))
+stock_price = round(trying("Enter the stock price: "),2)
+stock_eps = round(trying("Enter the forward EPS: "),2)
 if stock_eps<=0:
     sys.exit("Zero or negative EPS yields lower chance of profitability")
-stock_pe = round(stock_price/stock_eps,2)
+stock_pe = round(trying(stock_price/stock_eps))
 peers = {}
-peer_count = int(input("Enter amount of peers of ticker: "))
+peer_count = trying(int(input("Enter amount of peers of ticker: ")))
 for i in range(peer_count):
     peer = input(f"Peer {i+1}: ")
-    peer_price = round(float(input(f"Enter price of {peer}: ")), 2)
-    peer_eps = float(input(f"Enter EPS of {peer}: "))
+    peer_price = round(trying(f"Enter price of {peer}: "),2)
+    peer_eps = round(trying(f"Enter EPS of {peer}: "),2)
     if peer_eps<=0:
         print(f"{peer} EPS is lower than 0, skipping")
         continue
@@ -31,7 +35,7 @@ elif stock_pe>(avg_peer_pe*1.1):
 elif avg_peer_pe == 0:
     pe_tag = "No Peers"
 earnings_yield = round(100/stock_pe,2)
-bond_rate = round(float(input("Enter bond rate: ")),2)
+bond_rate = trying(round(float(input("Enter bond rate: ")),2))
 pts = round(earnings_yield - bond_rate,2)
 pts_tag = "above"
 if pts < 0:
