@@ -1,6 +1,10 @@
 import sys
 stock = input("Enter ticker: ")
-stock_price = round(float(input("Enter the stock price: ")),2)
+try:
+    stock_price = round(float(input("Enter the stock price: ")),2)
+except:
+    print("That wasn't a number, try again")
+
 stock_eps = float(input("Enter the forward EPS: "))
 if stock_eps<=0:
     sys.exit("Zero or negative EPS yields lower chance of profitability")
@@ -30,15 +34,15 @@ pts_tag = "above"
 if pts < 0:
     pts_tag = "below"
 growth_rate = float(input("Enter growth rate: "))
+peg_tag = "fair"
 if growth_rate > 0:
     peg = round((stock_pe/growth_rate),2)
-    peg_tag = "fair"
+    if peg>2:
+        peg_tag = "pricey"
+    elif peg<1:
+        peg_tag = "cheap"
 else: 
     print("PEG isn't meaningful")
-if peg>2:
-    peg_tag = "pricey"
-elif peg<1:
-    peg_tag = "cheap"
 
 print(f"{stock} report")
 print(f"Forward P/E: {stock_pe} (peers {avg_peer_pe}): {pe_tag}")
